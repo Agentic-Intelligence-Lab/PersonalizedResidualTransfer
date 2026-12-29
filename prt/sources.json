@@ -1,0 +1,42 @@
+{
+  "arena": {
+    "repository": "https://huggingface.co/datasets/MichaelR207/chatbot_arena_personalized_0125",
+    "revision": "636706aac659eb8da30c8e687ea22208eddc830f",
+    "parquet": {
+      "train": "3660abec6d617e55d6e6986e3f9180a5808eae744ce68235de06b46e7e7acdae",
+      "validation": "a2d7bd67b3b411e9be1fc4402caf8d793c84cf2d8e8d899888136874ce5c5f73",
+      "test": "193252d5e2ad39757df90b3a51e39f2ad2597eedf5d0f9b148377a1d660f15e1"
+    }
+  },
+  "prism": {
+    "repository": "https://huggingface.co/datasets/MichaelR207/prism_personalized_0125",
+    "revision": "a03cab5122c397f1307ed092423a05732cc2aa93",
+    "parquet": {
+      "train": "97a134fd9345dddcfbeb9e4efd95d63c62cdba60cbd03e7c8a2986f86f4fa07e",
+      "validation": "9d513a25f1c7c002b70b62822dcee9f4340d5207c6865be484caa8711ff8d6c7",
+      "test": "dfc781f2471292335d4c6d12603692e8b71d0455d5170174904e6ede2b7854a6"
+    }
+  },
+  "reddit": {
+    "repository": "https://huggingface.co/datasets/openai/summarize_from_feedback",
+    "revision": "a4d82a1068e43c8edee69c452a7e763722bd5496",
+    "parquet": {
+      "train": "8520dcdbd838ec0d03a850a661a07a410450eafdcdd6c862d868510e82f8f1fb",
+      "validation": "e38618270bbc24d35da7b03671a6a701d20efbd4c96a6a853e0096ab85b8e4de"
+    }
+  },
+  "energy": {
+    "revision": "EnergyBridge-Pref",
+    "archive_sha256": "d0cd110370654557ac830ee14115424727fac31d0a8dd3c52d623dcb56d41ac5",
+    "sha256": {
+      "answers/EnergyBridge-Pref.parquet": "80296b38e9512bac93c553a5336d0dff80d78b7385f5f51d558ff1de2bb72f1f",
+      "data/EnergyBridge-Pref/history_choices.parquet": "05341e12d47940f7c959766ae529eeb07e435280dfd15e7367a77b2fdcd4251e",
+      "data/EnergyBridge-Pref/seen/history_map.parquet": "0aed0c20a69b687fd714c91342762427a1161f93ef734e4dc25956ccfb3c596c",
+      "data/EnergyBridge-Pref/seen/history_text.parquet": "2159579c9f4e22f1fbf3db455c6aa8c58202a66c36d98522c9a8623b9fc6452e",
+      "data/EnergyBridge-Pref/seen/test.parquet": "bf5c23a7fee9170bf5e94cf1752dbf72cd0bfce52e850cff90c12ba6e4455712",
+      "data/EnergyBridge-Pref/unseen/history_map.parquet": "3e708057a13c7d4c52a0b2e5218a3c8aa88fe20a1816cba0ccdc8b9e9295f314",
+      "data/EnergyBridge-Pref/unseen/history_text.parquet": "bba77bf2727b3b6b4530351dc50a2e64d23a4375dd7c480cb7eaac9789ef7333",
+      "data/EnergyBridge-Pref/unseen/test.parquet": "853c868acb6e930b933a0e28e82702438c7358a2335da25b64106923a81a9828"
+    }
+  }
+}

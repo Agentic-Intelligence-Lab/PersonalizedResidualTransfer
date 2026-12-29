@@ -1,0 +1,104 @@
+{
+  "Llama-3.1-8B-Instruct": {
+    "bf16": 8030261248,
+    "files": {
+      "LICENSE": {
+        "git_blob": "a7c3ca16cee30425ed6ad841a809590f2bcbf290",
+        "size": 7627
+      },
+      "USE_POLICY.md": {
+        "git_blob": "81ebb55902285e8dd5804ccf423d17ffb2a622ee",
+        "size": 4691
+      },
+      "config.json": {
+        "git_blob": "0bb6fd75b3ad2fe988565929f329945262c2814e",
+        "size": 855
+      },
+      "generation_config.json": {
+        "git_blob": "cc7276afd599de091142c6ed3005faf8a74aa257",
+        "size": 184
+      },
+      "model-00001-of-00004.safetensors": {
+        "sha256": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+        "size": 4976698672
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+        "size": 4999802720
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+        "size": 4915916176
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+        "size": 1168138808
+      },
+      "model.safetensors.index.json": {
+        "git_blob": "0fd8120f1c6acddc268ebc2583058efaf699a771",
+        "size": 23950
+      },
+      "special_tokens_map.json": {
+        "git_blob": "02ee80b6196926a5ad790a004d9efd6ab1ba6542",
+        "size": 296
+      },
+      "tokenizer.json": {
+        "git_blob": "5cc5f00a5b203e90a27a3bd60d1ec393b07971e8",
+        "size": 9085657
+      },
+      "tokenizer_config.json": {
+        "git_blob": "db88166e2bc4c799fd5d1ae643b75e84d03ee70e",
+        "size": 55351
+      }
+    },
+    "repo": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+  },
+  "Llama-3.2-3B-Instruct": {
+    "bf16": 3212749824,
+    "files": {
+      "LICENSE.txt": {
+        "git_blob": "085b47c1575cb889b7024030e60b78f54f0b8c9e",
+        "size": 7712
+      },
+      "USE_POLICY.md": {
+        "git_blob": "ac3c5f21b9779e3da0677d6d3c587778fe3a331e",
+        "size": 6021
+      },
+      "config.json": {
+        "git_blob": "a5a40fa6da567ab026a5a2bf37125a90182be07d",
+        "size": 878
+      },
+      "generation_config.json": {
+        "git_blob": "75ae08310d6d23df373ee2644b497192b3cce6d8",
+        "size": 189
+      },
+      "model-00001-of-00002.safetensors": {
+        "sha256": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+        "size": 4965799096
+      },
+      "model-00002-of-00002.safetensors": {
+        "sha256": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c",
+        "size": 1459729952
+      },
+      "model.safetensors.index.json": {
+        "git_blob": "d3a1f0f5f401eeadca0c7a6786bd9e877fd42e58",
+        "size": 20919
+      },
+      "special_tokens_map.json": {
+        "git_blob": "02ee80b6196926a5ad790a004d9efd6ab1ba6542",
+        "size": 296
+      },
+      "tokenizer.json": {
+        "git_blob": "5cc5f00a5b203e90a27a3bd60d1ec393b07971e8",
+        "size": 9085657
+      },
+      "tokenizer_config.json": {
+        "git_blob": "4ff488a165e900e5129cda7c20ab32d568d2a475",
+        "size": 54528
+      }
+    },
+    "repo": "meta-llama/Llama-3.2-3B-Instruct",
+    "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95"
+  }
+}

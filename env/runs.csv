@@ -1,0 +1,17 @@
+backbone,dataset,teacher_trainable,joint_trainable,cohorts_including_final,snapshot_values_three_seeds,measurement,elapsed_s,peak_allocated_bytes
+0.8B,arena,18688,18448,5,634293,cached_joint_partial,45.1,5284912128
+0.8B,energy,18688,18448,5,634293,cached_joint_partial,26.6,7550899200
+0.8B,prism,18688,18448,6,761149,cached_joint_partial,273.4,15394185216
+0.8B,reddit,18688,18448,6,761149,cached_joint_partial,122.5,2751095808
+4B,arena,41216,40976,5,1402293,cached_joint_partial,54.4,14323450880
+4B,energy,41216,40976,5,1402293,cached_joint_partial,28.2,21675970048
+4B,prism,41216,40976,6,1682749,cached_joint_partial,307.1,36516280320
+4B,reddit,41216,40976,6,1682749,cached_joint_partial,154.7,11140917248
+llama-3B,arena,41216,40976,5,1433013,cached_pipeline,583.0,23914231808
+llama-3B,energy,41216,40976,5,1433013,cached_pipeline,455.0,14079710720
+llama-3B,prism,41216,40976,6,1719613,cached_pipeline,1227.7,33858139136
+llama-3B,reddit,41216,40976,6,1719613,cached_pipeline,495.6,7583990784
+llama-8B,arena,53504,53264,5,1863093,cached_pipeline,394.9,20392138240
+llama-8B,energy,53504,53264,5,1863093,cached_pipeline,616.7,17559460352
+llama-8B,prism,53504,53264,6,2235709,cached_pipeline,2237.0,41190030336
+llama-8B,reddit,53504,53264,6,2235709,cached_pipeline,1562.6,16713427968

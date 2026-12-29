@@ -1,0 +1,50 @@
+{
+  "files": {
+    "arena_fit_histories.jsonl": "af8813cb0d9fb88df1bd0320468e4b4a1bdb98bf7c52337dcf7a7c7dd0db0bf1",
+    "arena_fit_labels.jsonl": "1095daed607054389617fd4a3c270bf15982d3d3ef4bd93d3e006376959bc59a",
+    "arena_fit_targets.jsonl": "6e3c43e6e2b781a922ef479634d69506b1b5d8d8a90eae3056da83cc6e92a766",
+    "arena_seen_histories.jsonl": "af8813cb0d9fb88df1bd0320468e4b4a1bdb98bf7c52337dcf7a7c7dd0db0bf1",
+    "arena_seen_targets.jsonl": "13c614992d14ca357cbf877e568256f8637e14a3c07eeaed08bcc8efcdf22129",
+    "arena_unseen_histories.jsonl": "0f6babe29fc595392d26eddce851b3603fd3ef8ea2cba7bc8db83350293e32ad",
+    "arena_unseen_targets.jsonl": "187417945fb49fb91f35a3a709e0b1e34cfac2f159b6c1ba7569f9867d4fff72",
+    "energy_fit_histories.jsonl": "df97649c3c43988ecb86ad1a117f20985e997527ecec82002d8deef077d2b312",
+    "energy_fit_labels.jsonl": "38ce9517b3ff3e4ca7356b33681120be6cb84d42a0af33911b99f94f1840438e",
+    "energy_fit_targets.jsonl": "2d3f4c05cfe18ffa9cee84625fe14d187e735a9c22e90f17095d997cd63fc0cc",
+    "energy_seen_histories.jsonl": "dee8e7cb68ee8bba5c0f00ee62e12041cb0ccf05852dad81496dc5f998d16f46",
+    "energy_seen_targets.jsonl": "31a644145853c3cd952cec23d9948d1c3a73ab6673865cf404e096719653f88d",
+    "energy_unseen_histories.jsonl": "4406d5d1f074b16e44655f9af222eb8e657b70e4d9a258a870bd634bc1279d71",
+    "energy_unseen_targets.jsonl": "9691a8145632bc4fd944da7a15acb1a016dfc23c48d6731fa7c02e384c6db9e7",
+    "prism_fit_histories.jsonl": "3b76fb7e6cdb479d1b416029ef93bc2be859d56198537e25d16318ddd4c52c44",
+    "prism_fit_labels.jsonl": "d38a74b75e7c724f2e0aba2f9e8553f1d8f77869e9a728cd248436195f636bd6",
+    "prism_fit_targets.jsonl": "bcc8fb8aaf20e167023af3c1f2d229af79cc1343de9ee4e4e9a59a500fba552b",
+    "prism_seen_histories.jsonl": "3b76fb7e6cdb479d1b416029ef93bc2be859d56198537e25d16318ddd4c52c44",
+    "prism_seen_targets.jsonl": "e070668be2b162fae517946aa4c56241473a976933ffd092b07f11e5d303a595",
+    "prism_unseen_histories.jsonl": "39428368462896065d5346dc2e3d75c0d7f864afee9187cc61cbca24fa8d3b58",
+    "prism_unseen_targets.jsonl": "44d8e00bbb0529ac58886ce0dd36bb7d847ecbb137fcde8d60e020d739844aa0",
+    "reddit_fit_histories.jsonl": "676f7b82637931a4538d0a9a485b4582bb68ebac7bffccf437ed7a250dbfde5f",
+    "reddit_fit_labels.jsonl": "bc2d2e98f0a07396016f565542880b35aa388160f8b7b8b3b87b658558a7923e",
+    "reddit_fit_targets.jsonl": "bf98068fc80a3d301d153353e340b40fe3095ec8384c342f17d82d0987c885ef",
+    "reddit_seen_histories.jsonl": "676f7b82637931a4538d0a9a485b4582bb68ebac7bffccf437ed7a250dbfde5f",
+    "reddit_seen_targets.jsonl": "548a6d9c726c43bda96dab808fce072d46bee71586840ec3ea8066a468931759",
+    "reddit_unseen_histories.jsonl": "81d777ea600f98424d7ff1e5612428ed85b057f12801152f66fe747193c47cd9",
+    "reddit_unseen_targets.jsonl": "153d93aac833eaa706dd8bcd33203c39ad485922f4ae6994da25c3a0eb9cb7ee"
+  },
+  "pair": {
+    "arena": {
+      "num_menus": 965,
+      "order": "3339084d3895369b236e8f28d16b5fe55f0f5481c4a76f5f67093a2f527206b6"
+    },
+    "energy": {
+      "num_menus": 2000,
+      "order": "06f6b927167dd92331b0ad720ba2106d1404970354f4f2624eb6b6e91f5c0569"
+    },
+    "prism": {
+      "num_menus": 13475,
+      "order": "59cdda974ef46411ae742c7e2de732bed764a8deb05d349a830bc9b23f6b7b41"
+    },
+    "reddit": {
+      "num_menus": 3052,
+      "order": "7e45748bf4c3cf260d1a48eaf0bdaba7b72fa7a1d5f25cdaeb9b79c0106b09b5"
+    }
+  }
+}
