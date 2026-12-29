@@ -4,7 +4,7 @@
 
 ## 安装与核验
 
-在 Linux x86_64 主机上准备 CUDA Toolkit 12.8、`nvcc` 和 C++ 编译器。进入仓库根目录 `PersonalizedResidualTransfer/`。`install.py` 先装 PyTorch 和 FLA，再用同一环境编译 causal-conv1d。直接让 pip 一次安装整份清单可能引入其他 PyTorch 构建版本。只查看安装计划可以运行 `python3.11 install.py --plan`。
+在 Linux x86_64 主机上准备 CUDA Toolkit 12.8、`nvcc` 和 C++ 编译器。下载并解压代码 ZIP，进入包含 `verify.py` 和 `prt/` 的根目录。`install.py` 先装 PyTorch 和 FLA，再用同一环境编译 causal-conv1d。直接让 pip 一次安装整份清单可能引入其他 PyTorch 构建版本。只查看安装计划可以运行 `python3.11 install.py --plan`。
 
 ```sh
 python3.11 verify.py --manifest-only
@@ -50,6 +50,6 @@ python -m prt.score --run runs/mine --labels private/mine.jsonl --output runs/mi
 
 ## 复现主表中的 PRT 结果
 
-按 [README.md](README.md) 从上往下执行。下载指定版本的模型、Arena、PRISM 和 Reddit。有 [EnergyBridge-Pref](https://github.com/Agentic-Intelligence-Lab/EnergyBridge-Pref) 仓库访问权限时，按 README 的指令提取指定版本的 200 户数据和独立评分文件，校验全部 8 个文件。已有授权副本时可直接按目录说明放置文件。没有电力数据时可单独运行三个文本库。详见 [DATA.md](DATA.md)。
+按 [README.md](README.md) 从上往下执行。下载指定版本的模型、Arena、PRISM 和 Reddit。通过论文中单独的 benchmark 链接下载电力数据 ZIP，在代码目录的上一级保存为 `EnergyBridge-Pref.zip`，按 README 的命令校验并取出 8 个文件。已有授权副本时可直接按目录说明放置文件。没有电力数据时可单独运行三个文本库。详见 [DATA.md](DATA.md)。
 
 四个骨干均运行完整方法。每次训练包含 17、29、43 三个种子。各库的均值及样本标准差见 `runs/<size>/<dataset>/score.json` 的 `groups.all.arms.ABC`。四库合并按题数加权。`reference.csv` 仅用于核对已记录的正确数。其他比较方法需要各自的实现。已知复现范围见 [REPRODUCIBILITY.md](REPRODUCIBILITY.md)。

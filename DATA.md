@@ -19,10 +19,10 @@ For Reddit, use the comparisons files at [the pinned conversion revision](https:
 
 ### EnergyBridge-Pref
 
-Use the **200-household** collection at [the pinned EnergyBridge-Pref revision](https://github.com/Agentic-Intelligence-Lab/EnergyBridge-Pref/tree/bec03242e07a7d6c66c5940f8b70159b563d8a34). The 1,000-household pool overlaps with this collection. Do not use it as additional training data. The [README](README.md#prepare-the-data) shows how to obtain and verify the inputs.
+Use the **200-household** collection in the separate EnergyBridge-Pref benchmark ZIP. The 1,000-household pool overlaps with this collection. Do not use it as additional training data. The [README](README.md#prepare-the-data) gives the download and verification steps.
 
-* Place the files at `raw/energy/` with the layout below. The eight individual file digests in [sources.json](prt/sources.json) apply to both a Git checkout and an authorized local copy.
-* If you have the separate `EnergyBridge-Pref.zip` attachment with SHA-256 `d0cd110370654557ac830ee14115424727fac31d0a8dd3c52d623dcb56d41ac5`, extract it and move the inner `EnergyBridge-Pref/` directory to `raw/energy/`. GitHub-generated ZIP files have a different archive checksum. Verify the individual files in either case.
+* Place the files at `raw/energy/` with the layout below. The eight file digests in [sources.json](prt/sources.json) apply regardless of how the downloaded ZIP is named or compressed. Only the individual digests are used by this procedure.
+
 * `prt.prepare` reads `data/EnergyBridge-Pref/` only. The 1,400 observed choices cover days 1–7. Days 1–4 form the fit history and days 5–7 supply the 360 training targets from 120 seen households. Each of 200 households has seven legal historical observations for the day 8–10 queries. Each prediction targets one of those three days. They do not reveal their answers to one another.
 * Keep `answers/` outside the training environment if possible. Only the scoring command needs it. The official table contains all ten days. The scorer checks its pinned hash, aligns every household, day and key, verifies the history votes, then scores only the final 600 queries. It does not export the answer table. The aggregate research survey and the pool are unused.
 

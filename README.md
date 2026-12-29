@@ -10,12 +10,9 @@ Given a pair of candidates and a user's past comparisons, PRT predicts which can
 
 This repository contains the full PRT method. Start with a pretrained Qwen or Llama model and paired choices. The backbone stays frozen. The training command builds the features and fits all PRT parameters from scratch. No prior PRT checkpoints or feature caches are required.
 
-The [reference counts](reference.csv) cover **8,197 test comparisons** across Arena, PRISM, Reddit TL;DR and [EnergyBridge-Pref](https://github.com/Agentic-Intelligence-Lab/EnergyBridge-Pref), with four backbones and seeds 17, 29 and 43. See [reproduction evidence](REPRODUCIBILITY.md) for the checks performed and known numerical differences.
+The [reference counts](reference.csv) cover **8,197 test comparisons** across Arena, PRISM, Reddit TL;DR and EnergyBridge-Pref, with four backbones and seeds 17, 29 and 43. See [reproduction evidence](REPRODUCIBILITY.md) for the checks performed and known numerical differences.
 
-```sh
-git clone https://github.com/Agentic-Intelligence-Lab/PersonalizedResidualTransfer.git
-cd PersonalizedResidualTransfer
-```
+Download this repository as a ZIP, extract it and open the directory containing `verify.py` and `prt/`. The directory name does not affect file verification.
 
 Use Linux x86_64, CPython 3.11.15, CUDA Toolkit 12.8 with `nvcc`, and a C++ compiler. Run the commands in a single Bash session from the repository root. [install.py](install.py) installs the locked PyTorch 2.10.0+cu128 wheel and other packages before building the CUDA extension against that exact version. Use this installer for every model. A single `pip install -r requirements.txt` can build the extension against a different Torch version. [Installation details](ENVIRONMENT.md) cover prerequisites and checks.
 
@@ -100,14 +97,38 @@ for dataset in ("arena", "prism", "reddit"):
 PY
 ```
 
-For the 600 electricity comparisons, use the [EnergyBridge-Pref data release](https://github.com/Agentic-Intelligence-Lab/EnergyBridge-Pref/tree/bec03242e07a7d6c66c5940f8b70159b563d8a34). Access to that repository is separate from access to this code. If you already have the authorized files, follow the [local layout](DATA.md#energybridge-pref) and skip the Git commands. The following commands check out the 200-household data and the separate answer file used only for scoring.
+For the 600 electricity comparisons, use the separate **EnergyBridge-Pref** data link in the paper to download the benchmark as a ZIP. Save it as `EnergyBridge-Pref.zip` in the parent directory of the extracted code. Keep the ZIP intact for this step.
+
+The command below locates the 200-household collection even if the ZIP contains an extra directory. It verifies the eight required files before copying them into `raw/energy/`. Only the scoring step uses the answer file. For a text-only run, skip both electricity commands.
 
 ```sh
 set -eu
-mkdir -p raw
-test ! -e raw/energy
-git clone --no-checkout https://github.com/Agentic-Intelligence-Lab/EnergyBridge-Pref.git raw/energy
-git -C raw/energy checkout bec03242e07a7d6c66c5940f8b70159b563d8a34 -- LICENSE.md data/EnergyBridge-Pref answers/EnergyBridge-Pref.parquet
+python - <<'PY'
+import hashlib
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+expected = json.loads(Path("prt/sources.json").read_text())["energy"]["sha256"]
+root = Path("raw/energy")
+if root.exists():
+    raise FileExistsError(root)
+with ZipFile("../EnergyBridge-Pref.zip") as z:
+    verified = {}
+    for name, digest in expected.items():
+        matches = [f for f in z.infolist() if f.filename == name or f.filename.endswith("/" + name)]
+        if len(matches) != 1:
+            raise ValueError(f"Expected exactly one copy of {name}")
+        data = z.read(matches[0])
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f"Unexpected file: {name}")
+        verified[name] = data
+for name, data in verified.items():
+    path = root / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+print(f"Prepared {len(verified)} EnergyBridge-Pref files")
+PY
 ```
 
 Check the eight files against the [source manifest](prt/sources.json) before running the four datasets.

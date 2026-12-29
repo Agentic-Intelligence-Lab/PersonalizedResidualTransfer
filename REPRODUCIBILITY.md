@@ -1,6 +1,6 @@
 # What has been verified
 
-This package implements the R640 training and evaluation protocol. A fresh run needs authorized pretrained backbones and paired-comparison data. A zero-data check is available for reviewers without model access. All tests in the archive are local. No evaluation answer is needed for training or for the decision-vector comparison.
+This package implements the R640 training and evaluation protocol. A fresh run needs authorized pretrained backbones and paired-comparison data. The local smoke test runs without downloaded models or datasets. All tests in the archive are local. No evaluation answer is needed for training or for the decision-vector comparison.
 
 ## Historical environments
 
@@ -15,7 +15,7 @@ The [shared installation recipe](ENVIRONMENT.md) uses the Qwen joint-training st
 | Check | Scope | Outcome |
 | --- | --- | --- |
 | Earlier CPU environment | Python 3.14.3, macOS arm64 | Unit tests, independent fits, blind reload, scoring and cache integrity checked on small fixtures |
-| Registered input conversion | EnergyBridge-Pref, 200 simulated households | All seven prepared inputs matched the registered hashes. The eight source files used for preparation and scoring match both the separate data attachment and the [pinned Git revision](https://github.com/Agentic-Intelligence-Lab/EnergyBridge-Pref/tree/bec03242e07a7d6c66c5940f8b70159b563d8a34). |
+| Registered input conversion | EnergyBridge-Pref, 200 simulated households | All seven prepared inputs matched the registered hashes. The eight source files used for preparation and scoring match the individual checksums in the software release. |
 | Original full-model parameters | 16 model/dataset files, 48 seed settings | Strict parameter loading, 264 teacher/reader pairs. Previous replay on fixed input features agreed on all 98,364 decisions. See [replay conditions](REPLAY.md). |
 | Fresh Llama 3.2 3B Instruct | Arena, cu126, seeds 17/29/43 | Both split digests matched at all three seeds, 1,161 of 1,161 decisions verified. |
 | Fresh Qwen3.5-0.8B | Arena, cu126, seeds 17/29/43 | All six split/seed decision digests differed from the stored reference. The number and direction of changed decisions are unknown. |
