@@ -1,6 +1,6 @@
 # Reproduction environment and compute
 
-Use **one environment for Qwen3.5-0.8B, Qwen3.5-4B, Llama 3.2 3B Instruct and Llama 3.1 8B Instruct**. All data preparation, text encoding, training, inference, scoring and offline checks share the same [dependency lock](requirements.txt) and [Python version](.python-version). No change of environment is required between stages.
+Use **one environment for Qwen3.5-0.8B, Qwen3.5-4B, Llama 3.2 3B Instruct and Llama 3.1 8B Instruct**. All data preparation, text encoding, training, inference, scoring and offline checks share the same [dependency lock](../requirements.txt) and [Python version](../.python-version). No change of environment is required between stages.
 
 | Component | Reproduction setting |
 | --- | --- |
@@ -25,11 +25,11 @@ python preflight.py
 python verify.py
 ```
 
-[install.py](install.py) verifies the source manifest before changing the virtual environment. It installs the wheel dependencies from [requirements.txt](requirements.txt), including the official PyTorch CUDA wheel. It then builds causal-conv1d from the pinned source distribution in that same environment, with build isolation disabled to reuse the installed Torch headers. Both direct downloads have SHA-256 pins. The installer uses two parallel compilation jobs by default. Set `MAX_JOBS=1` if memory is limited. Finish by checking the reported versions with `python preflight.py`.
+[install.py](../install.py) verifies the source manifest before changing the virtual environment. It installs the wheel dependencies from [requirements.txt](../requirements.txt), including the official PyTorch CUDA wheel. It then builds causal-conv1d from the pinned source distribution in that same environment, with build isolation disabled to reuse the installed Torch headers. Both direct downloads have SHA-256 pins. The installer uses two parallel compilation jobs by default. Set `MAX_JOBS=1` if memory is limited. Finish by checking the reported versions with `python preflight.py`.
 
 The preflight checks installed distributions, imports both model families, checks which convolution and gated delta implementations the pinned Qwen module selected, and runs a small BF16 operation. A fallback to another implementation fails the GPU check. Llama uses its own native layers in this same installation. On a preparation or scoring node without a visible GPU, `python preflight.py --no-device` checks packages and model imports only. `python verify.py` exercises CPU fixtures with the reference PyTorch operations.
 
-Obtain local copies of the [registered snapshots](README.md) and [inputs](DATA.md) before switching to offline mode. Keep Python assertions enabled. Run each fit under a new output path. The CLI requests two Torch CPU threads.
+Obtain local copies of the [registered snapshots](RUNNING.md) and [inputs](DATA.md) before switching to offline mode. Keep Python assertions enabled. Run each fit under a new output path. The CLI requests two Torch CPU threads.
 
 ```sh
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
@@ -64,7 +64,7 @@ The backbone is frozen. Each seed fits a semantic teacher and a separate final r
 | Llama 3.2 3B | 41,216 | 40,976 | 82,192 |
 | Llama 3.1 8B | 53,504 | 53,264 | 106,768 |
 
-Counts were checked against the tensor shapes of all 16 full fits. They describe the two adaptive neural stages. Lower-dimensional calibrated components and the earlier reference readout are fitted separately. The history-dependent solves do not create a persistent copy of the backbone. [Run records](env/runs.csv) give the number of retained cohorts including the final one and all stored tensor elements, including projections, calibration and reference statistics across the three seeds. These totals exclude temporary inner fits.
+Counts were checked against the tensor shapes of all 16 full fits. They describe the two adaptive neural stages. Lower-dimensional calibrated components and the earlier reference readout are fitted separately. The history-dependent solves do not create a persistent copy of the backbone. [Run records](../env/runs.csv) give the number of retained cohorts including the final one and all stored tensor elements, including projections, calibration and reference statistics across the three seeds. These totals exclude temporary inner fits.
 
 ## Historical resource measurements
 
@@ -81,7 +81,7 @@ These four calls total about 0.208 device-hours. They exclude installation, data
 
 ### Historical run records
 
-[env/runs.csv](env/runs.csv) reports the scope of each recorded three-seed ABC job. The peak is device memory allocated by the measured process, in bytes. It excludes CUDA context memory and reservation overhead.
+[env/runs.csv](../env/runs.csv) reports the scope of each recorded three-seed ABC job. The peak is device memory allocated by the measured process, in bytes. It excludes CUDA context memory and reservation overhead.
 
 * `cached_joint_partial` covers the elapsed window from the first saved joint checkpoint to prediction sealing, estimated from file timestamps. Together the eight Qwen windows span 0.281 device-hours. Feature encoding, earlier fits and part of joint fitting precede the first checkpoint.
 * `cached_pipeline` covers the successful worker start through prediction sealing for the eight Llama jobs, about 2.103 device-hours, using precomputed features. This includes staging overhead and may include waiting within a worker.

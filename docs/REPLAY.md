@@ -1,6 +1,6 @@
 # R640 checkpoint replay
 
-The 16 full-method checkpoint files cover four backbones, four datasets and seeds 17, 29 and 43. [Per-run results](replay.csv) list the archived correct counts, split-level decision disagreements and maximum absolute margin differences. [Loading instructions](CHECKPOINTS.md) explain how to replay and score a run.
+The 16 full-method checkpoint files cover four backbones, four datasets and seeds 17, 29 and 43. [Per-run results](../replay.csv) list the archived correct counts, split-level decision disagreements and maximum absolute margin differences. [Loading instructions](CHECKPOINTS.md) explain how to replay and score a run.
 
 | Backbone | Correct at 17 | Correct at 29 | Correct at 43 | Mean accuracy ± sample SD (%) | Changed decisions |
 | --- | ---: | ---: | ---: | ---: | ---: |

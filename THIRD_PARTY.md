@@ -9,7 +9,7 @@ The [MIT license](LICENSE) applies to the contributors' original PRT source, tes
 
 ## Data
 
-Credit the original providers and the maintainers of each processed release. The [source manifest](prt/sources.json) and [conversion instructions](DATA.md) describe exactly which files were used.
+Credit the original providers and the maintainers of each processed release. The [source manifest](prt/sources.json) and [conversion instructions](docs/DATA.md) describe exactly which files were used.
 
 | Source | Rights and scope |
 | --- | --- |

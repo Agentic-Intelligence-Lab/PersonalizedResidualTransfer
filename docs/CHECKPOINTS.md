@@ -1,6 +1,6 @@
 # Inference with a saved PRT checkpoint
 
-The standalone source tree can train PRT without an older checkpoint. This page is for readers who already have a compatible R640 parameter archive. No such archive is required or included. The frozen language models and the datasets must be obtained separately. See [README.md](README.md) for backbone files and [DATA.md](DATA.md) for input preparation and scoring requirements.
+The standalone source tree can train PRT without an older checkpoint. This page is for readers who already have a compatible R640 parameter archive. No such archive is required or included. The frozen language models and the datasets must be obtained separately. See [model downloads](RUNNING.md) for backbone files and [DATA.md](DATA.md) for input preparation and scoring requirements.
 
 ## Package layout
 
